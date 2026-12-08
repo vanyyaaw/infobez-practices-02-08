@@ -1,0 +1,13 @@
+digraph {
+
+graph [bgcolor="white", pad=0.15, nodesep=0.22, ranksep=0.28];
+node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#3e648e"];
+edge [fontname="Arial", fontsize=10, color="#5f7085"];
+node [shape=record, style=filled];
+ApprovalRouter [label="{ApprovalRouter|+ FINANCE_LIMIT: long\l|+ route(long, boolean, RiskLevel, boolean)\l+ route(long, boolean, RiskLevel, boolean, ContractType)\l+ addContractTypePriority(ContractType): ApprovalRoute\l}"];
+RiskLevel [label="{RiskLevel|LOW\lMEDIUM\lHIGH\l}"];
+ApprovalRoute [label="{ApprovalRoute|SECURITY_REVIEW\lDIRECTOR_REVIEW\lFINANCE_REVIEW\lFAST_TRACK\lSTANDARD\l}"];
+ContractType [label="{ContractType|STANDARD\lGOVERNMENT\lINTERNATIONAL\l}"];
+SelfCheck [label="{SelfCheck|+ main(String[])\l}"];
+SelfCheck -> ApprovalRouter [style=dashed]; ApprovalRouter -> {RiskLevel ApprovalRoute ContractType} [style=dashed];
+}

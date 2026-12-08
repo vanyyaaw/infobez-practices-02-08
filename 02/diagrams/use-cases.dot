@@ -1,0 +1,25 @@
+digraph {
+
+graph [bgcolor="white", pad=0.15, nodesep=0.22, ranksep=0.28];
+node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#3e648e"];
+edge [fontname="Arial", fontsize=10, color="#5f7085"];
+
+rankdir=LR;
+a [label="«актор»\nСотрудник"];
+b [label="«актор»\nРуководитель"];
+c [label="«актор»\nФинансовый контролёр"];
+d [label="«актор»\nСпециалист по закупкам"];
+e [label="«актор»\nВнутренний аудитор"];
+subgraph cluster_system {
+  label="Система закупочных заявок"; fontname="Arial";
+  node [shape=ellipse];
+  create [label="Создать заявку"]; edit [label="Изменить заявку"];
+  submit [label="Отправить или повторно отправить"];
+  manager [label="Принять решение руководителя"];
+  finance [label="Проверить финансирование"];
+  supplier [label="Выбрать поставщика"]; order [label="Сформировать заказ"];
+  audit [label="Просмотреть журнал действий"];
+}
+edge [dir=none]; a -> {create edit submit}; b -> manager; c -> finance; d -> {supplier order}; e -> audit;
+
+}

@@ -1,0 +1,29 @@
+digraph {
+
+graph [bgcolor="white", pad=0.15, nodesep=0.22, ranksep=0.28];
+node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#3e648e"];
+edge [fontname="Arial", fontsize=10, color="#5f7085"];
+node [shape=record, style=filled];
+User [label="{User|id: UUID\llogin: String\lactive: boolean\lroles: Role[]\l}"];
+Department [label="{Department|id: UUID\lname: String\l}"];
+PurchaseRequest [label="{PurchaseRequest|id: UUID\lnumber: String\lstatus: RequestStatus\lcreatedAt: Instant\lround: int\l/totalAmount: BigDecimal\l|submit()\lrecordDecision()\l}"];
+RequestItem [label="{RequestItem|id: UUID\lname: String\lquantity: BigDecimal\lunitPrice: BigDecimal\l|lineTotal()\l}"];
+Approval [label="{Approval|id: UUID\lround: int\lstage: Stage\ldecision: Decision\lcomment: String\ldecidedAt: Instant\l}"];
+PurchaseOrder [label="{PurchaseOrder|id: UUID\lnumber: String\lstatus: OrderStatus\lcreatedAt: Instant\l}"];
+OrderLine [label="{OrderLine|quantity: BigDecimal\lunitPrice: BigDecimal\litemName: String\l}"];
+Supplier [label="{Supplier|id: UUID\lname: String\ltaxId: String\lactive: boolean\l}"];
+AuditEvent [label="{AuditEvent|event: EventType\loccurredAt: Instant\lresult: String\l}"];
+
+edge [dir=none];
+User -> PurchaseRequest [taillabel="1", headlabel="0..*", label="автор"];
+Department -> PurchaseRequest [taillabel="1", headlabel="0..*"];
+PurchaseRequest -> RequestItem [dir=back, arrowtail=diamond, taillabel="1", headlabel="0..*"];
+PurchaseRequest -> Approval [taillabel="1", headlabel="0..*"];
+User -> Approval [taillabel="1", headlabel="0..*", label="согласующий"];
+PurchaseRequest -> PurchaseOrder [taillabel="1", headlabel="0..1"];
+PurchaseOrder -> OrderLine [dir=back, arrowtail=diamond, taillabel="1", headlabel="1..*"];
+Supplier -> PurchaseOrder [taillabel="1", headlabel="0..*"];
+PurchaseRequest -> AuditEvent [taillabel="1", headlabel="0..*"];
+User -> AuditEvent [taillabel="1", headlabel="0..*"];
+
+}

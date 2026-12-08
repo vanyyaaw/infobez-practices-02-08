@@ -1,0 +1,15 @@
+digraph {
+
+graph [bgcolor="white", pad=0.15, nodesep=0.22, ranksep=0.28];
+node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#3e648e"];
+edge [fontname="Arial", fontsize=10, color="#5f7085"];
+
+s [label="Начало",shape=oval]; read [label="Scanner: количество, цена, скидка"];
+a [label="A1. Типы и диапазоны корректны?\n1–10000, (0; 5000000], [0; 30]",shape=diamond];
+b [label="База = количество × цена"];
+c [label="A2. База − база × скидка / 100\nНДС = сумма после скидки × 20 / 100"];
+d [label="Вывести базу, скидку, НДС и итог в рублях"];
+err [label="Вывести причину ошибки"]; e [label="Конец",shape=oval];
+s -> read -> a; a -> b [label="да"]; b -> c -> d -> e; a -> err [label="нет"]; err -> e;
+
+}

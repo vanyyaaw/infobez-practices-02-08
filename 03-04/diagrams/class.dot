@@ -1,0 +1,10 @@
+digraph {
+
+graph [bgcolor="white", pad=0.15, nodesep=0.22, ranksep=0.28];
+node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#3e648e"];
+edge [fontname="Arial", fontsize=10, color="#5f7085"];
+node [shape=record, style=filled];
+OrderCalculator [label="{OrderCalculator|− VAT_RATE: double\l− MAX_DISCOUNT: double\l|+ main(String[])\l+ isValid(int, double, double): boolean\l+ calculateBase(int, double): double\l+ applyDiscount(double, double): double\l+ calculateVat(double, double): double\l+ calculateTotal(int, double, double, double): double\l}"];
+SelfCheck [label="{SelfCheck|+ main(String[])\l}"];
+SelfCheck -> OrderCalculator [style=dashed];
+}

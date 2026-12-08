@@ -1,0 +1,20 @@
+digraph {
+
+graph [bgcolor="white", pad=0.15, nodesep=0.22, ranksep=0.28];
+node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#3e648e"];
+edge [fontname="Arial", fontsize=10, color="#5f7085"];
+
+s [label="Order.create(employee) или OrderService",shape=oval]; add [label="Добавить товар и количество"];
+a [label="A1. Заказ DRAFT и товар задан?",shape=diamond];
+b [label="Совпадает id с существующей позицией?",shape=diamond];
+inc [label="increase: проверить 1 ≤ новый итог ≤ 100"];
+new [label="Новая позиция: проверить 1 ≤ quantity ≤ 100"];
+again [label="Есть ещё товары?",shape=diamond];
+c [label="A2. confirm: заказ DRAFT и непустой?",shape=diamond];
+ok [label="CONFIRMED. total = сумма price × quantity"];
+e [label="Ошибка. Заказ сохраняет прежнее состояние"];
+s -> add -> a; a -> b [label="да"]; a -> e [label="нет"];
+b -> inc [label="да"]; b -> new [label="нет"]; inc -> again; new -> again; {inc new} -> e [label="ошибка"];
+again -> add [label="да"]; again -> c [label="нет"]; c -> ok [label="да"]; c -> e [label="нет"];
+
+}

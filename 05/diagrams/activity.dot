@@ -1,0 +1,19 @@
+digraph {
+
+graph [bgcolor="white", pad=0.15, nodesep=0.22, ranksep=0.28];
+node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#3e648e"];
+edge [fontname="Arial", fontsize=10, color="#5f7085"];
+
+s [label="Строка табеля",shape=oval]; pre [label="Удалить часть от первого #"];
+a [label="A1. split с сохранением пустых полей\nРовно 5 полей?",shape=diamond];
+b [label="Следующее поле соответствует формату\nи значению в [0; 16]?",shape=diamond];
+l [label="Записать часы. Проверены все 5 полей?",shape=diamond];
+c [label="Есть значение 0?",shape=diamond];
+z [label="Среднее = 0.00"]; avg [label="Среднее = сумма / 5"];
+d [label="A2. Сумма, среднее, дни > 8 и max(0, сумма − 40)"];
+err [label="Первая ошибка: структура или позиция"];
+s -> pre -> a; a -> b [label="да"]; a -> err [label="нет"];
+b -> l [label="да"]; b -> err [label="нет"]; l -> b [label="нет"]; l -> c [label="да"];
+c -> z [label="да"]; c -> avg [label="нет"]; z -> d; avg -> d;
+
+}

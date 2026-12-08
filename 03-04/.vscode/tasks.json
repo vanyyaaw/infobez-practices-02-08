@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "№03-04 — SelfCheck",
+      "type": "shell",
+      "command": ".\\run_selfcheck.bat",
+      "linux": {
+        "command": "sh",
+        "args": [
+          "run_selfcheck.sh"
+        ]
+      },
+      "osx": {
+        "command": "sh",
+        "args": [
+          "run_selfcheck.sh"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "№3–4 — запуск калькулятора",
+      "type": "shell",
+      "command": "if ($env:JAVA_HOME) { & (Join-Path $env:JAVA_HOME 'bin/java.exe') -cp build ru.edu.pr01.OrderCalculator } else { java -cp build ru.edu.pr01.OrderCalculator }",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": "№03-04 — SelfCheck",
+      "problemMatcher": []
+    }
+  ]
+}

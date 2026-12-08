@@ -1,0 +1,12 @@
+digraph {
+
+graph [bgcolor="white", pad=0.15, nodesep=0.22, ranksep=0.28];
+node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#3e648e"];
+edge [fontname="Arial", fontsize=10, color="#5f7085"];
+node [shape=record, style=filled];
+BusinessTrip [label="{BusinessTrip|− id: String\l− start, end: LocalDate\l− status: TripStatus\l− rejectionReason: String\l− extended: boolean\l|+ BusinessTrip(String, LocalDate, LocalDate)\l+ submit(), approve(), reject(String)\l+ cancel(), complete(), extend()\l+ complete(LocalDate)\l+ addExtendedStatus(BusinessTrip): boolean\l+ getId(), getStart(), getEnd()\l+ getStatus(), getRejectionReason()\l}"];
+BusinessTripService [label="{BusinessTripService|− trips: List\l|+ create(String, LocalDate, LocalDate): BusinessTrip\l+ findByStatus(TripStatus): List\l}"];
+TripStatus [label="{TripStatus|DRAFT\lSUBMITTED\lAPPROVED\lREJECTED\lCANCELLED\lCOMPLETED\l}"];
+SelfCheck [label="{SelfCheck|+ main(String[])\l}"];
+BusinessTripService -> BusinessTrip [headlabel="0..*"]; BusinessTrip -> TripStatus; SelfCheck -> {BusinessTrip BusinessTripService} [style=dashed];
+}

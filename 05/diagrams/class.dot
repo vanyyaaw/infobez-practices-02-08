@@ -1,0 +1,10 @@
+digraph {
+
+graph [bgcolor="white", pad=0.15, nodesep=0.22, ranksep=0.28];
+node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#3e648e"];
+edge [fontname="Arial", fontsize=10, color="#5f7085"];
+node [shape=record, style=filled];
+TimesheetAnalyzer [label="{TimesheetAnalyzer|− DAYS: int\l|+ parseHours(String): int[]\l+ total(int[]): int\l+ average(int[]): double\l+ overtimeDays(int[]): int\l+ weeklyOvertime(int[]): int\l+ addCommentlessLine(String): String\l}"];
+SelfCheck [label="{SelfCheck|+ main(String[])\l}"];
+SelfCheck -> TimesheetAnalyzer [style=dashed];
+}

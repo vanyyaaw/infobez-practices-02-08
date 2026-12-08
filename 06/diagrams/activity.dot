@@ -1,0 +1,20 @@
+digraph {
+
+graph [bgcolor="white", pad=0.15, nodesep=0.22, ranksep=0.28];
+node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#3e648e"];
+edge [fontname="Arial", fontsize=10, color="#5f7085"];
+
+s [label="Сумма, срочность, риск, ПД, тип контракта",shape=oval];
+a [label="A1. Сумма ≥ 0, риск и тип заданы?",shape=diamond];
+t [label="Тип контракта",shape=diamond]; p [label="R1. Персональные данные?",shape=diamond];
+h [label="R2. Риск HIGH?",shape=diamond]; f [label="R3. Сумма ≥ 500 000?",shape=diamond];
+u [label="R4. Срочно и сумма < 500 000?",shape=diamond];
+sec [label="SECURITY_REVIEW"]; dir [label="DIRECTOR_REVIEW"];
+fin [label="FINANCE_REVIEW"]; fast [label="FAST_TRACK"]; std [label="R5. STANDARD"];
+e [label="IllegalArgumentException"];
+s -> a; a -> t [label="да"]; a -> e [label="нет"];
+t -> sec [label="GOVERNMENT"]; t -> dir [label="INTERNATIONAL"]; t -> p [label="STANDARD"];
+p -> sec [label="да"]; p -> h [label="нет"]; h -> dir [label="да"]; h -> f [label="нет"];
+f -> fin [label="да"]; f -> u [label="нет"]; u -> fast [label="да"]; u -> std [label="нет"];
+
+}

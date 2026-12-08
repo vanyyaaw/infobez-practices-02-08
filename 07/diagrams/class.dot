@@ -1,0 +1,16 @@
+digraph {
+
+graph [bgcolor="white", pad=0.15, nodesep=0.22, ranksep=0.28];
+node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#3e648e"];
+edge [fontname="Arial", fontsize=10, color="#5f7085"];
+node [shape=record, style=filled];
+Order [label="{Order|− employee: Employee\l− items: List\<OrderItem\>\l− status: OrderStatus\l|+ create(): OrderBuilder\l+ create(Employee): OrderBuilder\l+ addProduct(Product, int)\l+ removeProduct(String)\l+ total(): double\l+ confirm()\l+ getItems(): List\l}"];
+OrderItem [label="{OrderItem|− product: Product\l− quantity: int\l|+ increase(int)\l+ getLineTotal(): double\l}"];
+Product [label="{Product|− id: String\l− name: String\l− price: double\l}"];
+Employee [label="{Employee|id: String\lfullName: String\l}"];
+OrderStatus [label="{OrderStatus|DRAFT\lCONFIRMED\l}"];
+OrderBuilder [label="{OrderBuilder|− order: Order\l− stepCount: int\l|+ addProduct(Product, int): OrderBuilder\l+ confirm(): Order\l+ getStepCount(): int\l+ addBuilderStepCount(OrderBuilder): int\l}"];
+OrderService [label="{OrderService|+ createOrder(Employee): Order\l}"];
+SelfCheck [label="{SelfCheck|+ main(String[])\l}"];
+Order -> OrderItem [dir=back,arrowtail=diamond,label="0..*"]; Order -> {Employee OrderStatus}; OrderItem -> Product; OrderBuilder -> Order; Order -> OrderBuilder [style=dashed,label="create"]; OrderService -> Order [style=dashed]; SelfCheck -> {OrderService OrderBuilder} [style=dashed];
+}

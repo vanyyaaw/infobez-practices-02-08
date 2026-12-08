@@ -1,0 +1,18 @@
+digraph {
+
+graph [bgcolor="white", pad=0.15, nodesep=0.22, ranksep=0.28];
+node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#3e648e"];
+edge [fontname="Arial", fontsize=10, color="#5f7085"];
+
+rankdir=LR;
+s [label="Создать заявку",shape=oval]; d [label="DRAFT"]; sub [label="SUBMITTED"]; ap [label="APPROVED"];
+r [label="REJECTED"]; c [label="CANCELLED"]; f [label="COMPLETED"];
+e [label="Ошибка\nСтатус прежний"];
+s -> d [label="id и даты корректны"]; s -> e [label="иначе"];
+d -> sub [label="submit"]; sub -> ap [label="approve"]; sub -> r [label="reject [причина ≥ 10]"];
+{d sub ap} -> c [label="cancel"];
+ap -> ap [label="extend один раз"];
+ap -> f [label="complete\nобычная: сегодня ≥ end\nпродлённая: сегодня ≥ end + 7"];
+ap -> e [label="complete слишком рано",style=dashed];
+
+}

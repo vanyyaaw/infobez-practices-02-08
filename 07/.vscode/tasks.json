@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "№07 — SelfCheck",
+      "type": "shell",
+      "command": ".\\run_selfcheck.bat",
+      "linux": {
+        "command": "sh",
+        "args": [
+          "run_selfcheck.sh"
+        ]
+      },
+      "osx": {
+        "command": "sh",
+        "args": [
+          "run_selfcheck.sh"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "№7 — ручной ввод",
+      "type": "shell",
+      "command": ".\\run_selfcheck.bat",
+      "linux": {
+        "command": "sh",
+        "args": [
+          "run_selfcheck.sh",
+          "--interactive"
+        ]
+      },
+      "osx": {
+        "command": "sh",
+        "args": [
+          "run_selfcheck.sh",
+          "--interactive"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "args": [
+        "--interactive"
+      ]
+    }
+  ]
+}
