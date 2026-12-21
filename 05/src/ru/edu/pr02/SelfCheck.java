@@ -55,14 +55,25 @@ public class SelfCheck {
         if (failed != 0) System.exit(1);
     }
 
+    private static void checkInvalidHoursFormat(String input, int position) {
+        try {
+            parseHours(input);
+        } catch (IllegalArgumentException ex) {
+            expect("Ошибка: позиция " + position + " -- неверный формат", ex.getMessage());
+            System.out.printf("parseHours(\"%s\") -> %s%n", input, ex.getMessage());
+            return;
+        }
+        throw new AssertionError("Ожидалась ошибка формата для " + input);
+    }
+
     private static void unit() {
         test("01 Разбор пяти значений", () -> { expect("[8, 9, 10, 8, 8]", Arrays.toString(parseHours("8;9;10;8;8"))); });
         test("02 Пустая строка", () -> { error(IllegalArgumentException.class, () -> parseHours("")); });
         test("03 Вне диапазона", () -> { error(IllegalArgumentException.class, () -> parseHours("8;8;17;8;8")); });
-        test("04 Неверный формат", () -> { error(IllegalArgumentException.class, () -> parseHours("8;abc;8;8;8")); });
+        test("04 Неверный формат", () -> checkInvalidHoursFormat("8;abc;8;8;8", 2));
         test("05 Четыре значения", () -> { error(IllegalArgumentException.class, () -> parseHours("8;8;8;8")); });
         test("06 Лишний разделитель", () -> { error(IllegalArgumentException.class, () -> parseHours("8;8;8;8;8;")); });
-        test("07 Ведущий ноль", () -> { error(IllegalArgumentException.class, () -> parseHours("08;8;8;8;8")); });
+        test("07 Ведущий ноль", () -> checkInvalidHoursFormat("08;8;8;8;8", 1));
         test("08 Типовая сумма", () -> { expect(43, total(new int[]{8,9,10,8,8})); });
         test("09 Минимальная сумма", () -> { expect(0, total(new int[5])); });
         test("10 Максимальная сумма", () -> { expect(80, total(new int[]{16,16,16,16,16})); });

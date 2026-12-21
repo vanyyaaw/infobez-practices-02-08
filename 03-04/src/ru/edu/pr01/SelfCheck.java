@@ -58,6 +58,9 @@ public class SelfCheck {
         test("07 Скидка выше максимума", () -> { expect(false, OrderCalculator.isValid(1, 100, 30.01)); });
         test("08 Цена ноль", () -> { expect(false, OrderCalculator.isValid(1, 0, 0)); });
         test("09 Цена NaN", () -> { expect(false, OrderCalculator.isValid(1, Double.NaN, 0)); });
+        test("10 Обработка ниже порога (34)", () -> expect(false, OrderCalculator.qualifiesForFreeProcessing(34)));
+        test("11 Обработка на пороге (35)", () -> expect(true, OrderCalculator.qualifiesForFreeProcessing(35)));
+        test("12 Обработка выше порога (36)", () -> expect(true, OrderCalculator.qualifiesForFreeProcessing(36)));
     }
 
 

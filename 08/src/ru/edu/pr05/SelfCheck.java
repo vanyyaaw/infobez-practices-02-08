@@ -60,7 +60,19 @@ public class SelfCheck {
         test("02 Идентификатор null", () -> { error(IllegalArgumentException.class, () -> new BusinessTrip(null, END, END)); });
         test("03 Пустой идентификатор", () -> { error(IllegalArgumentException.class, () -> new BusinessTrip("", END, END)); });
         test("04 Дата начала null", () -> { error(IllegalArgumentException.class, () -> new BusinessTrip("T", null, END)); });
-        test("05 Перевёрнутый диапазон", () -> { error(IllegalArgumentException.class, () -> new BusinessTrip("T", END.plusDays(1), END)); });
+        test("05 Дата начала позже даты окончания", () -> {
+            LocalDate start = LocalDate.of(2026, 10, 12);
+            LocalDate end = LocalDate.of(2026, 10, 10);
+            try {
+                new BusinessTrip("T", start, end);
+            } catch (IllegalArgumentException ex) {
+                System.out.printf("start=%s, end=%s -> %s: %s%n",
+                    start, end, ex.getClass().getSimpleName(), ex.getMessage());
+                expect("start must be <= end", ex.getMessage());
+                return;
+            }
+            throw new AssertionError("Ожидалась ошибка порядка дат");
+        });
         test("06 Отправка из DRAFT", () -> { BusinessTrip t = trip(); t.submit(); expect(TripStatus.SUBMITTED, t.getStatus()); });
         test("07 Повторная отправка", () -> { BusinessTrip t = trip(); t.submit(); error(IllegalStateException.class, t::submit); });
         test("08 Одобрение", () -> { expect(TripStatus.APPROVED, approved().getStatus()); });
@@ -79,6 +91,14 @@ public class SelfCheck {
         test("21 Обычная командировка", () -> { expect(false, BusinessTrip.addExtendedStatus(trip())); });
         test("22 Продлённая командировка", () -> { BusinessTrip t = approved(); t.extend(); expect(true, BusinessTrip.addExtendedStatus(t)); });
         test("23 Поиск в сервисе", () -> { BusinessTripService service = new BusinessTripService(); BusinessTrip t = service.create("A", END, END); t.submit(); expect(List.of(t), service.findByStatus(TripStatus.SUBMITTED)); });
+        test("24 Даты начала и окончания совпадают", () -> {
+            LocalDate date = LocalDate.of(2026, 10, 10);
+            BusinessTrip trip = new BusinessTrip("T", date, date);
+            System.out.printf("start=%s, end=%s -> %s%n", trip.getStart(), trip.getEnd(), trip.getStatus());
+            expect(date, trip.getStart());
+            expect(date, trip.getEnd());
+            expect(TripStatus.DRAFT, trip.getStatus());
+        });
     }
 
 

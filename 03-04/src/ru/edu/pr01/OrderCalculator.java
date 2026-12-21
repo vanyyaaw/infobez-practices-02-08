@@ -6,6 +6,7 @@ import java.util.Scanner;
 public class OrderCalculator {
     private static final double MAX_DISCOUNT = 30;
     private static final double VAT_RATE = 20;
+    private static final int FREE_PROCESSING_THRESHOLD = 35;
 
     public static boolean isValid(int quantity, double price, double discount) {
         return quantity > 0 && quantity <= 10_000
@@ -15,6 +16,10 @@ public class OrderCalculator {
 
     public static double calculateBase(int quantity, double price) {
         return quantity * price;
+    }
+
+    public static boolean qualifiesForFreeProcessing(int quantity) {
+        return quantity >= FREE_PROCESSING_THRESHOLD;
     }
 
     public static double applyDiscount(double base, double percent) {
@@ -59,6 +64,8 @@ public class OrderCalculator {
             System.out.printf(Locale.ROOT,
                 "База: %.2f руб.%nСкидка: %.2f руб.%nНДС: %.2f руб.%nИтого: %.2f руб.%n",
                 base, base - net, vat, net + vat);
+            System.out.printf("Бесплатная обработка: %s.%n",
+                qualifiesForFreeProcessing(quantity) ? "да" : "нет");
         }
     }
 }

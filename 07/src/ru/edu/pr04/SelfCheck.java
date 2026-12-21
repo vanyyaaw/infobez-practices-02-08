@@ -53,11 +53,24 @@ public class SelfCheck {
         if (failed != 0) System.exit(1);
     }
 
+    private static void checkInvalidProduct(String example, String expectedMessage, Runnable createProduct) {
+        try {
+            createProduct.run();
+        } catch (IllegalArgumentException ex) {
+            System.out.printf("%s -> %s: %s%n", example, ex.getClass().getSimpleName(), ex.getMessage());
+            expect(expectedMessage, ex.getMessage());
+            return;
+        }
+        throw new AssertionError("Ожидалось исключение для " + example);
+    }
+
     private static void unit() {
         test("01 Товар создан", () -> { expect("P", product().getId()); });
         test("02 Пустой id null", () -> { error(IllegalArgumentException.class, () -> new Product(null, "P", 1)); });
-        test("03 Пустой id", () -> { error(IllegalArgumentException.class, () -> new Product("", "P", 1)); });
-        test("04 Имя null", () -> { error(IllegalArgumentException.class, () -> new Product("P", null, 1)); });
+        test("03 Пустой id", () -> checkInvalidProduct(
+            "Product(\"\", \"Monitor\", 100)", "id is null or blank", () -> new Product("", "Monitor", 100)));
+        test("04 Имя null", () -> checkInvalidProduct(
+            "Product(\"M01\", null, 100)", "name is null or blank", () -> new Product("M01", null, 100)));
         test("05 Нулевая цена", () -> { error(IllegalArgumentException.class, () -> new Product("P", "P", 0)); });
         test("06 Отрицательная цена", () -> { error(IllegalArgumentException.class, () -> new Product("P", "P", -100)); });
         test("07 Корректная позиция", () -> { expect(2, new OrderItem(product(), 2).getQuantity()); });

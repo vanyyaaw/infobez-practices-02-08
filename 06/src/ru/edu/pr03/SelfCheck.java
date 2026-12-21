@@ -53,17 +53,23 @@ public class SelfCheck {
         if (failed != 0) System.exit(1);
     }
 
+    private static void checkFinanceLimit(long amount, boolean urgent, ApprovalRoute expected) {
+        ApprovalRoute actual = new ApprovalRouter().route(amount, urgent, RiskLevel.LOW, false);
+        System.out.printf("route(%d, %b, LOW, false) -> %s%n", amount, urgent, actual);
+        expect(expected, actual);
+    }
+
     private static void unit() {
         test("01 Базовый сценарий 1", () -> { data("10000;true;LOW;true;SECURITY_REVIEW"); });
         test("02 Базовый сценарий 2", () -> { data("10000;true;HIGH;false;DIRECTOR_REVIEW"); });
         test("03 Базовый сценарий 3", () -> { data("10000;false;HIGH;true;SECURITY_REVIEW"); });
         test("04 Базовый сценарий 4", () -> { data("600000;true;LOW;false;FINANCE_REVIEW"); });
         test("05 Базовый сценарий 5", () -> { data("10000;true;LOW;false;FAST_TRACK"); });
-        test("06 Базовый сценарий 6", () -> { data("500000;false;LOW;false;FINANCE_REVIEW"); });
+        test("06 Сумма равна FINANCE_LIMIT", () -> checkFinanceLimit(500_000L, false, ApprovalRoute.FINANCE_REVIEW));
         test("07 Базовый сценарий 7", () -> { data("10000;false;LOW;false;STANDARD"); });
         test("08 Базовый сценарий 8", () -> { data("10000;false;MEDIUM;false;STANDARD"); });
         test("09 Базовый сценарий 9", () -> { data("10000;false;LOW;true;SECURITY_REVIEW"); });
-        test("10 Базовый сценарий 10", () -> { data("499999;true;LOW;false;FAST_TRACK"); });
+        test("10 Срочная заявка ниже FINANCE_LIMIT", () -> checkFinanceLimit(499_999L, true, ApprovalRoute.FAST_TRACK));
         test("11 Базовый сценарий 11", () -> { data("500001;false;LOW;false;FINANCE_REVIEW"); });
         test("12 Базовый сценарий 12", () -> { data("-1;true;LOW;false;ERROR"); });
         test("13 Базовый сценарий 13", () -> { data("10000;true;null;false;ERROR"); });
